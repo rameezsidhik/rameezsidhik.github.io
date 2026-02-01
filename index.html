@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'">
+    <title>For Yasmine 🌕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            /* Deep space background */
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            flex-direction: column;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 10px; color: #ff99cc; font-weight: 600; }
+        h2 { font-size: 1.3rem; color: white; margin-top: 0; }
+        p { font-size: 1rem; margin-bottom: 25px; line-height: 1.6; color: #e0e0e0; }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            transition: border 0.3s;
+        }
+        input:focus { border: 2px solid #ff4d88; }
+
+        button {
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+            margin: 10px;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .primary-btn { 
+            background: linear-gradient(45deg, #ff4d88, #ff85b3); 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(255, 77, 136, 0.4);
+        }
+        .primary-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255, 77, 136, 0.6); }
+
+        .secondary-btn { 
+            background: transparent; 
+            border: 2px solid #ff4d88; 
+            color: white;
+        }
+        
+        .hidden { display: none !important; }
+        .hint { color: #ffeb3b; font-size: 0.9rem; margin-top: 15px; min-height: 25px; font-weight: 500; }
+
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* --- FIXED MODAL STYLES (Black Text) --- */
+        #modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center; align-items: center;
+            z-index: 100;
+            animation: fadeIn 0.3s;
+        }
+        .modal-box {
+            background: #fff; 
+            padding: 30px; border-radius: 20px;
+            text-align: center; max-width: 85%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        /* Explicitly setting colors as requested */
+        .modal-box h2 { color: #ff1f6d; font-weight: 700; margin-bottom: 15px; } 
+        .modal-box p { color: #000000 !important; font-weight: 600; font-size: 1.1rem; line-height: 1.5; opacity: 1; }
+
+        /* --- FIXED PROPOSAL LAYOUT --- */
+        .final-container h1 { margin-bottom: 5px; color: #ff99cc; font-size: 2.5rem;}
+        .final-container h2 { margin-top: 0; margin-bottom: 30px; font-size: 1.5rem; color: white; font-weight: 400;}
+        
+        .buttons-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .yes-btn { font-size: 1.2rem; padding: 15px 40px; z-index: 10;}
+        
+        #noBtn { 
+            background: #fff; color: #333; 
+            z-index: 1000;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            /* Starts static (Flexbox) then switches to Fixed (Physics) */
+            position: static; 
+            transition: top 0.1s ease-out, left 0.1s ease-out; /* Faster transition for better chase feel */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="stars-container" class="stars"></div>
+
+    <div id="step-0" class="container">
+        <h1>Hey Yasmine 🌕</h1>
+        <p>Rameez wants to ask you something important.<br>But first, you have to prove you know him.</p>
+        <button class="primary-btn" onclick="nextStep(1)">I'm ready</button>
+    </div>
+
+    <div id="step-1" class="container hidden">
+        <p>Calculate the EXACT number of days between the day I was born and the day we met.</p>
+        <input type="number" id="input-days" placeholder="Enter number..." onkeypress="handleEnter(event, checkDays)">
+        <button class="primary-btn" onclick="checkDays()">Submit</button>
+        <div id="hint-days" class="hint"></div>
+    </div>
+
+    <div id="step-2" class="container hidden">
+        <p>We were listening to a song when I first said I love you.<br>What does the title of the song mean in English? (Two words)</p>
+        <input type="text" id="input-song" onkeypress="handleEnter(event, checkSong)">
+        <button class="primary-btn" onclick="checkSong()">Submit</button>
+        <div id="hint-song" class="hint"></div>
+    </div>
+
+    <div id="step-3" class="container hidden">
+        <p><strong>The Ultimate Truth</strong><br>Who comes first?</p>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+            <button class="secondary-btn" onclick="triggerTrap()">Morocco 🇲🇦</button>
+            <button class="primary-btn" onclick="nextStep(4)">Remi ❤️</button>
+        </div>
+    </div>
+
+    <div id="step-4" class="container final-container hidden">
+        <h1>Yasmine...</h1>
+        <h2>Will you be my Valentine?</h2>
+        
+        <div class="buttons-row">
+            <button class="primary-btn yes-btn" onclick="sheSaidYes()">YES 🥰</button>
+            <button id="noBtn" class="secondary-btn">NO 😢</button>
+        </div>
+    </div>
+
+    <div id="success-msg" class="container hidden">
+        <h1 style="font-size: 4rem; margin-bottom: 10px;">❤️</h1>
+        <h2 style="font-size: 2rem; margin-bottom: 20px;">I knew it!</h2>
+        <p style="font-size: 1.2rem;">You are officially stuck with being Remi's Valentine!</p>
+    </div>
+
+    <div id="modal-overlay">
+        <div class="modal-box">
+            <h2>⚠️ SECURITY ALERT</h2>
+            <p>Lying detected. We know you love Remi more.<br>Try again.</p>
+            <button class="primary-btn" onclick="closeModal()">Okay, fine.</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Background Effects ---
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            for (let i = 0; i < 120; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = Math.random() * 2 + 'px';
+                star.style.height = star.style.width;
+                star.style.background = 'white';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.opacity = Math.random() * 0.8 + 0.2;
+                star.style.borderRadius = '50%';
+                star.style.animation = `twinkle ${Math.random()*5+3}s infinite alternate`;
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // --- 2. Navigation System ---
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+            const nextEl = document.getElementById('step-' + stepNumber);
+            nextEl.classList.remove('hidden');
+        }
+
+        function handleEnter(e, func) {
+            if (e.key === 'Enter') func();
+        }
+
+        function triggerShake(containerId) {
+            const container = document.getElementById(containerId);
+            container.classList.remove('shake');
+            void container.offsetWidth;
+            container.classList.add('shake');
+        }
+
+        // --- 3. Question Logic ---
+        let attemptsQ1 = 0;
+        function checkDays() {
+            const input = document.getElementById('input-days').value;
+            const hintBox = document.getElementById('hint-days');
+            const correctDayCount = 10263;
+
+            if (input == correctDayCount) {
+                nextStep(2);
+            } else {
+                attemptsQ1++;
+                triggerShake('step-1');
+                if (attemptsQ1 === 1) hintBox.innerText = "Number has to be precise. No margin of error.";
+                else if (attemptsQ1 === 2) hintBox.innerText = "Jeeeeez! Focus woman!";
+                else if (attemptsQ1 === 3) hintBox.innerText = "My girlfriend, ladies & gentlemen. Can't calculate basic math!";
+                else if (attemptsQ1 >= 4) hintBox.innerText = "Ok fine! Ask your personal AI (It's " + correctDayCount + ")";
+            }
+        }
+
+        let attemptsQ2 = 0;
+        function checkSong() {
+            let input = document.getElementById('input-song').value.toLowerCase().trim();
+            input = input.replace(/\s+/g, ' ');
+            const hintBox = document.getElementById('hint-song');
+            
+            if (input.includes("blue butterfly") && !input.includes("oh")) {
+                nextStep(3);
+            } else {
+                attemptsQ2++;
+                triggerShake('step-2');
+                if (attemptsQ2 === 1) hintBox.innerText = "Don't use \"Oh\" if you already have used it.";
+                else if (attemptsQ2 === 2) hintBox.innerText = "You suck at this.";
+                else if (attemptsQ2 === 3) hintBox.innerText = "It's Neelashalabam. FIND THE ENGLISH WORD.";
+                else if (attemptsQ2 >= 4) {
+                     hintBox.innerText = "Answer: Blue Butterfly";
+                }
+            }
+        }
+
+        function triggerTrap() {
+            document.getElementById('modal-overlay').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        // --- 4. The "Physics" Chase Logic (Updated) ---
+        const noBtn = document.getElementById('noBtn');
+        
+        function moveButton(e) {
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // 1. Initial Switch: If button is static, make it fixed at current spot
+            if (window.getComputedStyle(noBtn).position !== 'fixed') {
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = btnRect.left + 'px';
+                noBtn.style.top = btnRect.top + 'px';
+                return; // Stop here for 1 frame so it doesn't jump immediately
+            }
+
+            // 2. Get Mouse/Touch Position
+            let mouseX = e.clientX;
+            let mouseY = e.clientY;
+            if (!mouseX && e.touches) {
+                mouseX = e.touches[0].clientX;
+                mouseY = e.touches[0].clientY;
+            }
+
+            // 3. Calculate Push Vector
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+
+            const deltaX = btnCenterX - mouseX;
+            const deltaY = btnCenterY - mouseY;
+            const angle = Math.atan2(deltaY, deltaX);
+
+            // 4. Smaller Jump Distance (The "Chase" effect)
+            const moveDistance = 80; // Only move 80px away (not too far)
+
+            let newX = btnRect.left + (Math.cos(angle) * moveDistance);
+            let newY = btnRect.top + (Math.sin(angle) * moveDistance);
+
+            // 5. The Cage (Strict Boundary Check)
+            const margin = 20; 
+            const maxX = window.innerWidth - btnRect.width - margin;
+            const maxY = window.innerHeight - btnRect.height - margin;
+
+            // Clamp: If math says "go to -50", we say "stop at 20"
+            newX = Math.min(Math.max(margin, newX), maxX);
+            newY = Math.min(Math.max(margin, newY), maxY);
+
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        // Add event listeners
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveButton(e);
+        }, { passive: false });
+
+        function sheSaidYes() {
+            document.getElementById('step-4').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+        }
+
+    </script>
+    <style>
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>
